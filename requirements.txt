@@ -1,0 +1,16 @@
+# Receiver, tables, figures and tests (Python 3.10 or later; the paper used Python 3.13)
+numpy>=2.0
+scipy>=1.14
+scikit-learn==1.7.2      # other versions may grow slightly different trees
+matplotlib>=3.9
+pytest>=8
+
+# Networks: scripts/run_receivers.py --stage networks, scripts/train_camera.py. Install the build for your GPU,
+# see https://pytorch.org. The paper used PyTorch 2.10.
+torch>=2.4
+transformers>=4.45       # camera network only
+
+# Raw data only
+pillow>=10
+pandas>=2.2
+pyarrow>=15

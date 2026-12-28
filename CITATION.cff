@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: If you use this code, please cite the paper below.
+title: "CSEP: Cross-Sector Evidence Propagation"
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/ssx119844/csep"
+authors:
+  - family-names: Sun
+    given-names: Shixin
+  - family-names: Maurelli
+    given-names: Francesco
+preferred-citation:
+  type: article
+  title: "Cross-Sector Evidence Propagation: Acoustic-Optical Fusion with Missing Sonar for Risk-Controlled Perception in the Internet of Underwater Things"
+  journal: "[to be added after acceptance]"
+  authors:
+    - family-names: Sun
+      given-names: Shixin
+    - family-names: Maurelli
+      given-names: Francesco
