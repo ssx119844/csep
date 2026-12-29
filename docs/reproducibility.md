@@ -1,6 +1,6 @@
 # What to expect when you rerun the code
 
-`results/` holds the numbers of the paper.
+`results/` holds the numbers behind Tables 2, 4 and S1-S8 of the paper.
 
 * **Trees** are deterministic for a fixed version of scikit-learn (1.7.2 here).
 * **Networks** gave identical predictions when retrained on the same computer (PyTorch 2.10, CUDA 12.8; checked for

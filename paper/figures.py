@@ -72,7 +72,7 @@ def qualitative(z, folder):
     height, cell, left, row_height = 4.3, 1.165, 0.24, 0.9
     figure = plt.figure(figsize=(WIDTH, height))
     figure.add_artist(FancyBboxPatch(
-        ((left + 5 * cell - 0.01) / WIDTH, 0.3 / height), (cell + 0.02) / WIDTH, 3.93 / height, fc="#EEF4FB", ec=CSEP,
+        ((left + 5 * cell - 0.01) / WIDTH, 0.3 / height), (cell + 0.02) / WIDTH, 3.985 / height, fc="#EEF4FB", ec=CSEP,
         boxstyle="round,pad=0,rounding_size=.01", lw=1, mutation_aspect=WIDTH / height, transform=figure.transFigure,
         zorder=-5))
     for r in range(4):

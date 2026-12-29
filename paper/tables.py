@@ -1,4 +1,4 @@
-"""All result tables of the paper and its supplement, as LaTeX rows and as Markdown.
+"""Tables 2, 4 and S1-S8 of the paper and its supplement, as LaTeX rows and as Markdown.
 
     python paper/tables.py [--summary results/summary.npz] [--loss results/recorded_loss.json] [--out tables]
 """
@@ -179,7 +179,7 @@ if __name__ == "__main__":
     tables = {
         "main": ("Table 2. Receivers at the test sites, alpha = 2%", ["Receiver", "Camera", "Sonar", "Propagation",
                                                                     *columns_by_case(RUNS)], main_table(s)),
-        "ablation": ("Table 3. Ablation on Eilat, alpha = 2%", ["Event field", "Range field", "Network",
+        "ablation": ("Table 4. Ablation on Eilat, alpha = 2%", ["Event field", "Range field", "Network",
                                                                *columns_by_case(RUNS[:3])], ablation_table(s)),
         "all_Eilat": ("Table S1. All receivers, Eilat", ["Receiver", *levels("Err.", "Cov.", "Obst.")],
                       full_table(s, "Eilat")),

@@ -15,7 +15,7 @@ an episode-level test keeps the error below a level that the user sets.
 ```
 pip install -r requirements.txt
 python examples/quickstart.py      # the whole receiver on synthetic data, about one minute, CPU, no PyTorch
-python paper/tables.py             # all result tables of the paper from results/, a few seconds
+python paper/tables.py             # Tables 2, 4 and S1-S8 of the paper from results/, a few seconds
 python paper/figures.py            # Figures 3-6
 pytest                             # properties of the method: causality, no use of unsent or hidden sonar, ...
 ```
