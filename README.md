@@ -1,7 +1,7 @@
 # CSEP: Cross-Sector Evidence Propagation
 
-Code for the paper *Cross-Sector Evidence Propagation: Acoustic–Optical Fusion with Missing Sonar for Risk-Controlled
-Perception in the Internet of Underwater Things*.
+Code for the paper *Cross-Sector Evidence Propagation: Risk-Controlled Acoustic–Optical Fusion with Missing
+Sonar*.
 
 A camera views the scene densely but misjudges range. An imaging sonar measures range, but a remote receiver gets only a
 few bearing sectors of it, and obstacles inside the blind zone stay hidden. CSEP measures the acoustic–optical
