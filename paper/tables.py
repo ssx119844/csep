@@ -1,4 +1,4 @@
-"""Tables 2, 4 and S1-S8 of the paper and its supplement, as LaTeX rows and as Markdown.
+"""Tables 2, 4 and A1 of the paper and further results, as LaTeX rows and as Markdown.
 
     python paper/tables.py [--summary results/summary.npz] [--loss results/recorded_loss.json] [--out tables]
 """
@@ -181,21 +181,21 @@ if __name__ == "__main__":
                                                                     *columns_by_case(RUNS)], main_table(s)),
         "ablation": ("Table 4. Ablation on Eilat, alpha = 2%", ["Event field", "Range field", "Network",
                                                                *columns_by_case(RUNS[:3])], ablation_table(s)),
-        "all_Eilat": ("Table S1. All receivers, Eilat", ["Receiver", *levels("Err.", "Cov.", "Obst.")],
+        "all_Eilat": ("Table A1 with the ablations. All receivers, Eilat", ["Receiver", *levels("Err.", "Cov.", "Obst.")],
                       full_table(s, "Eilat")),
-        "all_SOVIS": ("Table S2. All receivers, SOVIS", ["Receiver", *levels("Err.", "Cov.", "Obst.")],
+        "all_SOVIS": ("Further results. All receivers, SOVIS", ["Receiver", *levels("Err.", "Cov.", "Obst.")],
                       full_table(s, "SOVIS")),
-        "differences": ("Table S3. Differences in coverage with 95% intervals", ["Comparison", *LEVELS],
+        "differences": ("Further results. Differences in coverage with 95% intervals", ["Comparison", *LEVELS],
                         difference_table(s)),
-        "thresholds": ("Table S4. CSEP by range threshold", [*by_threshold, "Rate", *levels("Err.", "Cov.")],
+        "thresholds": ("Further results. CSEP by range threshold", [*by_threshold, "Rate", *levels("Err.", "Cov.")],
                        threshold_table(s)),
-        "sites": ("Table S5. CSEP by SOVIS site", ["Case", "Site", "Episodes", *levels("Err.", "Cov.")], site_table(s)),
-        "outcomes": ("Table S6. What CSEP says about true obstacles, alpha = 2%",
+        "sites": ("Further results. CSEP by SOVIS site", ["Case", "Site", "Episodes", *levels("Err.", "Cov.")], site_table(s)),
+        "outcomes": ("Further results. What CSEP says about true obstacles, alpha = 2%",
                      [*by_threshold, "Obstacle", "Clear", "Unknown"], outcome_table(s)),
-        "payload": ("Table S7. Payload", ["Dataset", "Bits", "Receiver", *levels("Err.", "Cov.")], payload_table(s)),
+        "payload": ("Further results. Payload", ["Dataset", "Bits", "Receiver", *levels("Err.", "Cov.")], payload_table(s)),
     }
     if args.loss.exists():
-        tables["loss"] = ("Table S8. Packet losses", ["Links", "Loss", *levels("Err.", "Cov.")],
+        tables["loss"] = ("Further results. Packet losses", ["Links", "Loss", *levels("Err.", "Cov.")],
                           loss_table(json.loads(args.loss.read_text())))
     args.out.mkdir(parents=True, exist_ok=True)
     text = []

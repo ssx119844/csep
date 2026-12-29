@@ -1,4 +1,4 @@
-"""Replay recorded packet losses on the Eilat calibration sessions (Section 4.5, Table S8). Trees only.
+"""Replay recorded packet losses on the Eilat calibration sessions (Section 4.5). Trees only.
 
     python scripts/recorded_loss.py --episodes episodes --links work/links.npz --out runs/recorded_loss.json
 

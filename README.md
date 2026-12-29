@@ -15,7 +15,7 @@ only where an episode-level test keeps the error below a level that the user set
 ```
 pip install -r requirements.txt
 python examples/quickstart.py      # the whole receiver on synthetic data, about one minute, CPU, no PyTorch
-python paper/tables.py             # Tables 2, 4 and S1-S8 of the paper from results/, a few seconds
+python paper/tables.py             # Tables 2, 4 and A1 of the paper and further results, a few seconds
 python paper/figures.py            # Figures 3-6
 pytest                             # properties of the method: causality, no use of unsent or hidden sonar, ...
 ```
@@ -44,6 +44,8 @@ session.fields["full"]     # the range field: pi, eta, mu, sigma for every frame
 There are three entry points, depending on how far back you want to start.
 
 **1. From the results** (seconds). `results/` holds the certified claims and errors of every receiver and episode.
+`paper/tables.py` also prints results that the paper does not tabulate: all receivers on SOVIS, differences with 95%
+intervals, and results by range threshold, site, payload and packet loss.
 
 **2. From the episodes** (some hours on a desktop computer with a GPU). `episodes/` holds the camera predictions and
 the first sonar returns of all episodes, 30 MB in total.
@@ -71,12 +73,12 @@ python scripts/leave_one_session_out.py --dataset SOVIS --episodes episodes --ru
 | `csep/risk.py` | episode-level test | 3.6 |
 | `csep/receivers.py` | CSEP, baselines and ablations | 3.7 |
 | `csep/camera.py` | camera network | 3.3 |
-| `data/` | raw recordings to episodes | S1 |
+| `data/` | raw recordings to episodes | Appendix A |
 | `scripts/` | training, runs, summary, recorded packet losses | 4 |
 | `paper/` | tables and figures | 4 |
 
-The method constants were fixed on the calibration sessions. Variants that the paper mentions only in its limitations,
-such as sector selection at the sender or one model for all cases, are not part of this repository.
+The method constants were fixed on the calibration sessions. Variants that were tried but
+not used, such as sector selection at the sender or one model for all cases, are not part of this repository.
 
 ## Licences
 
