@@ -3,10 +3,10 @@
 Code for the paper *Cross-Sector Evidence Propagation: Acoustic–Optical Fusion with Missing Sonar for Risk-Controlled
 Perception in the Internet of Underwater Things*.
 
-A camera sees every bearing but misjudges range. An imaging sonar measures range, but a remote receiver gets only a few
-bearing sectors of it, and obstacles inside the blind zone stay hidden. CSEP measures the acoustic–optical discrepancy
-at the received sectors, propagates it over bearing and time to all others, and states "obstacle" or "clear" only where
-an episode-level test keeps the error below a level that the user sets.
+A camera views the scene densely but misjudges range. An imaging sonar measures range, but a remote receiver gets only a
+few bearing sectors of it, and obstacles inside the blind zone stay hidden. CSEP measures the acoustic–optical
+discrepancy at the received sectors, propagates it over bearing and time to all others, and states "obstacle" or "clear"
+only where an episode-level test keeps the error below a level that the user sets.
 
 ![Overview of CSEP](docs/framework.png)
 
