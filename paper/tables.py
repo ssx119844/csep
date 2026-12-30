@@ -1,6 +1,6 @@
-"""Tables 2, 4 and A1 of the paper and further results, as LaTeX rows and as Markdown.
+"""Tables 2, 4 and A1 of the paper, as LaTeX rows and as Markdown; --all adds the numbers quoted in the text.
 
-    python paper/tables.py [--summary results/summary.npz] [--loss results/recorded_loss.json] [--out tables]
+    python paper/tables.py [--summary results/summary.npz] [--loss results/recorded_loss.json] [--out tables] [--all]
 """
 import argparse
 import json
@@ -174,6 +174,7 @@ if __name__ == "__main__":
     parser.add_argument("--summary", type=Path, default=RESULTS / "summary.npz")
     parser.add_argument("--loss", type=Path, default=RESULTS / "recorded_loss.json")
     parser.add_argument("--out", type=Path, default=Path("tables"))
+    parser.add_argument("--all", action="store_true", help="also the numbers quoted in the text")
     args = parser.parse_args()
     s, by_threshold = Summary(args.summary), ["Dataset", "Case", "d_k (m)"]
     tables = {
@@ -183,27 +184,29 @@ if __name__ == "__main__":
                                                                *columns_by_case(RUNS[:3])], ablation_table(s)),
         "all_Eilat": ("Table A1 with the ablations. All receivers, Eilat", ["Receiver", *levels("Err.", "Cov.", "Obst.")],
                       full_table(s, "Eilat")),
-        "all_SOVIS": ("Further results. All receivers, SOVIS", ["Receiver", *levels("Err.", "Cov.", "Obst.")],
+        "all_SOVIS": ("All receivers, SOVIS", ["Receiver", *levels("Err.", "Cov.", "Obst.")],
                       full_table(s, "SOVIS")),
-        "differences": ("Further results. Differences in coverage with 95% intervals", ["Comparison", *LEVELS],
+        "differences": ("Differences in coverage with 95% intervals", ["Comparison", *LEVELS],
                         difference_table(s)),
-        "thresholds": ("Further results. CSEP by range threshold", [*by_threshold, "Rate", *levels("Err.", "Cov.")],
+        "thresholds": ("CSEP by range threshold", [*by_threshold, "Rate", *levels("Err.", "Cov.")],
                        threshold_table(s)),
-        "sites": ("Further results. CSEP by SOVIS site", ["Case", "Site", "Episodes", *levels("Err.", "Cov.")], site_table(s)),
-        "outcomes": ("Further results. What CSEP says about true obstacles, alpha = 2%",
+        "sites": ("CSEP by SOVIS site", ["Case", "Site", "Episodes", *levels("Err.", "Cov.")], site_table(s)),
+        "outcomes": ("What CSEP says about true obstacles, alpha = 2%",
                      [*by_threshold, "Obstacle", "Clear", "Unknown"], outcome_table(s)),
-        "payload": ("Further results. Payload", ["Dataset", "Bits", "Receiver", *levels("Err.", "Cov.")], payload_table(s)),
+        "payload": ("Payload", ["Dataset", "Bits", "Receiver", *levels("Err.", "Cov.")], payload_table(s)),
     }
     if args.loss.exists():
-        tables["loss"] = ("Further results. Packet losses", ["Links", "Loss", *levels("Err.", "Cov.")],
+        tables["loss"] = ("Packet losses", ["Links", "Loss", *levels("Err.", "Cov.")],
                           loss_table(json.loads(args.loss.read_text())))
+    if not args.all:
+        tables = {name: tables[name] for name in ("main", "ablation", "all_Eilat")}
     args.out.mkdir(parents=True, exist_ok=True)
     text = []
     for name, (title, header, rows) in tables.items():
         rows = list(rows)
         (args.out / f"{name}.tex").write_text(latex(header, rows), encoding="utf8", newline="\n")
         text.append(f"### {title}\n\n{markdown(header, rows)}\n")
-    for d in DATASETS:
+    for d in DATASETS if args.all else ():
         for receiver in ("csep", "field_trees"):
             bits, coverage, needed = interpolated_payload(s, d, 0.02, receiver)
             against = "no tested payload reaches it" if needed is None else f"{needed:.0f} bits, interpolated"
